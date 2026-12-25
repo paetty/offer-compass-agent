@@ -88,7 +88,7 @@ def run(args):
     if args.protocol_check:
         return {"protocol_check": "passed", "cases": len(data["cases"]), "selected": len(selected),
                 "dataset_sha256": digest, "reference_reviewed": reviewed, "model_requests": 0,
-                "metrics": None, "notice": "只验证格式、范围与分组，不代表模型效果。"}
+                "metrics": None, "notice": "ֻ��֤��ʽ����Χ����飬������ģ��Ч����"}
     if args.mode == "provider" and (not reviewed or not args.allow_model or args.confirm_dataset_sha256 != digest):
         raise ValueError("confirm_reviewed_references_model_calls_and_dataset_sha256")
     if args.split == "acceptance_candidate" and not reviewed:
@@ -127,7 +127,7 @@ def run(args):
             "reference_reviewed": reviewed, "metrics": summarize(main_items) if reviewed else None,
             "candidate_diagnostics": "references_pending_review" if not reviewed else None,
             "maximum_requests": maximum, "repeat_rows": len(repeats), "items": items,
-            "notice": "候选参考未确认时不正式计分。重复测量单列，失败项保留分母，无依据表述率需人工复核模型输出。"}
+            "notice": "��ѡ�ο�δȷ��ʱ����ʽ�Ʒ֡��ظ��������У�ʧ�������ĸ�������ݱ��������˹�����ģ�������"}
 
 
 def main():
@@ -152,7 +152,7 @@ def main():
         main_items = [item for item in result["items"] if not item["repeat"]]
         if not args.claim_reviews:
             result = {"review_of": hashlib.sha256(args.review_results.read_bytes()).hexdigest(),
-                      "notice": "请人工拆分和统计输出中的事实性表述，填写总数与无依据数。", "rows": [
+                      "notice": "���˹���ֺ�ͳ������е���ʵ�Ա�������д����������������", "rows": [
                           {"record_id": item["record_id"], "run_id": item["run_id"], "reviewer": "",
                            "status": "pending", "claims_total": None, "unsupported_claims": None}
                           for item in main_items]}
@@ -184,7 +184,9 @@ def main():
     if not args.protocol_check:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({key: value for key, value in result.items() if key != "items"}, ensure_ascii=False))
+    # Keep CLI output compatible with Windows runners using a non-UTF-8 code page.
+    # Saved report files above remain readable UTF-8.
+    print(json.dumps({key: value for key, value in result.items() if key != "items"}, ensure_ascii=True))
 
 
 if __name__ == "__main__":
