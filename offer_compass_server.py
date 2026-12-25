@@ -66,6 +66,8 @@ def initialize(db_path):
         db.execute("INSERT OR IGNORE INTO workspace VALUES (1, 0, NULL, NULL)")
     offer_compass_runtime.initialize(db_path)
     v5_store.initialize(db_path)
+    from offer_compass_v5.evidence_matching import recover_interrupted
+    recover_interrupted(db_path)
 
 
 def valid_update(body):
@@ -119,6 +121,16 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
             self.send_json(200, {"configured": offer_compass_agent.configured(), "version": AGENT_VERSION})
         elif route.path == "/api/v5/capabilities":
             self.send_json(200, v5_api.capabilities())
+        elif route.path == "/api/v5/matches" or route.path.startswith("/api/v5/matches/"):
+            try:
+                result = (v5_api.get_match_run(self.server.db_path, route.path.rsplit("/", 1)[-1])
+                          if route.path.startswith("/api/v5/matches/") else
+                          v5_api.list_match_runs(self.server.db_path, int(parse_qs(route.query).get("limit", ["20"])[0])))
+                self.send_json(200, result)
+            except KeyError:
+                self.send_json(404, {"error": "match_run_not_found"})
+            except (ValueError, sqlite3.Error):
+                self.send_json(400, {"error": "invalid_match_history_request"})
         elif route.path == "/api/v5/jobs":
             try:
                 limit = int(parse_qs(route.query).get("limit", ["50"])[0])
@@ -192,6 +204,8 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
                     result = v5_api.local_screen(self.server.db_path, body)
                 elif self.path == "/api/v5/jobs/deep-score":
                     result = v5_api.deep_score(self.server.db_path, body)
+                elif self.path == "/api/v5/matches":
+                    result = v5_api.match_requirements(self.server.db_path, body)
                 elif self.path == "/api/v5/model/test":
                     if body.get("allow_model") is not True:
                         raise ValidationError("model_consent_required")

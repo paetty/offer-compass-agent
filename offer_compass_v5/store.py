@@ -125,6 +125,26 @@ CREATE TABLE IF NOT EXISTS job_scoring_runs (
 );
 CREATE INDEX IF NOT EXISTS job_local_score_rank ON job_local_scores(profile_hash, disposition, local_score DESC);
 CREATE INDEX IF NOT EXISTS job_deep_score_job ON job_deep_scores(job_id, created_at DESC);
+"""), (3, """
+CREATE TABLE IF NOT EXISTS evidence_match_runs (
+    run_id TEXT PRIMARY KEY,
+    job_id TEXT,
+    cache_key TEXT NOT NULL,
+    mode TEXT NOT NULL,
+    status TEXT NOT NULL,
+    input_json TEXT NOT NULL,
+    config_json TEXT NOT NULL,
+    raw_json TEXT NOT NULL,
+    result_json TEXT NOT NULL,
+    usage_json TEXT NOT NULL,
+    error_code TEXT,
+    duration_ms REAL NOT NULL,
+    created_at TEXT NOT NULL,
+    input_hash TEXT NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS evidence_match_active_cache
+ON evidence_match_runs(cache_key) WHERE status IN ('running','completed');
+DELETE FROM job_local_scores;
 """)]
 
 

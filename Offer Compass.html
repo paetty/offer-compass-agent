@@ -1172,6 +1172,16 @@ async function renderAgentWorkbench() {
       <div class="actions"><button id="v5-model-test" type="button">测试模型连接</button><span id="v5-model-state" class="m"></span></div>
       <div id="v5-score-status" class="workbench-result m" role="status">尚未运行评分。</div>
     </section>
+    <section class="card"><h3>逐项经历证据核对 · V5.9</h3>
+      <p class="m">选择岗位后核对要求与经历。最多 12 行岗位要求、40 行经历和 12000 字符；超出时请手动选择本次核对范围。</p>
+      <label>岗位<select id="v59-job"><option value="">请选择已导入岗位</option></select></label>
+      <label>本次核对的岗位要求<textarea id="v59-jd" rows="5" placeholder="选择岗位后，可保留或编辑本次核对的要求"></textarea></label>
+      <label>本次核对的经历<textarea id="v59-lines" rows="5" placeholder="从档案带入，可选择本次核对的经历范围">${escapeHTML(String(state.profile.resumeText || ''))}</textarea></label>
+      <p class="m">引用行号对应本次选中的经历，输入快照会与结果一起保存。</p>
+      <div class="actions"><button id="v59-rules" type="button">规则逐项核对</button><button id="v59-provider" type="button">模型逐项核对</button><button id="v59-history" type="button">读取核对历史</button></div>
+      <p class="m">模型核对使用上方 Token 预算和额度确认。每次最多一个模型请求，完整记录原始输出和校验结果。</p>
+      <div id="v59-result" role="status"></div><div id="v59-history-list"></div>
+    </section>
     <section class="card"><div class="hd"><h3>3 · 岗位推荐队列</h3><button id="v5-refresh-jobs" type="button">刷新</button></div>
       <div id="v5-jobs"><p class="m">正在读取岗位库…</p></div></section>
     <section class="card"><h3>4 · 投递工作台</h3><p class="m">完成证据判断后，岗位会生成独立申请包并保留阶段历史。</p>
@@ -1191,6 +1201,57 @@ async function renderAgentWorkbench() {
     return;
   }
   const live = () => tab === 'o' && $('#v5-jobs');
+  let matchingJobs = [];
+  const matchStates = {supported:'有证据支持',needs_confirmation:'需要确认',missing:'缺少证据'};
+  function showMatch(run) {
+    const result = $('#v59-result');
+    if (!result) return;
+    if (run.status !== 'completed') {
+      result.textContent = `核对状态：${run.status} · ${run.error_code || ''}。已保留历史记录。`;
+      return;
+    }
+    const output = run.result;
+    result.innerHTML = `<p><b>${output.decision === 'prepare_for_review' ? '可以继续准备材料，请人工审阅' : '请先补充或确认关键要求'}</b> · ${run.cached ? '缓存结果' : run.mode === 'rules' ? '规则核对' : '模型核对'} · ${run.duration_ms} ms</p>
+      ${output.requirements.map(item => `<article class="tip"><b>${escapeHTML(item.requirement)} · ${escapeHTML(matchStates[item.status])}</b>
+        <p>引用行号：${item.evidence_lines.join('、') || '无'}<br>经历原文：${escapeHTML(item.evidence_quote || '暂无对应原文')}</p>
+        <p>${escapeHTML(item.reason)}</p>${item.question ? `<p>待确认：${escapeHTML(item.question)}</p>` : ''}
+        ${item.validation_errors.length ? `<p>校验提示：${item.validation_errors.map(escapeHTML).join('、')}</p>` : ''}</article>`).join('')}
+      <p class="m">${escapeHTML(output.notice)} 本次新请求 ${run.model_calls_this_request ?? 0} 次。Token 用量 ${escapeHTML(JSON.stringify(run.usage))}。</p>
+      <details><summary>原始输出、输入范围与配置</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">${escapeHTML(JSON.stringify({input:run.input,config:run.config,raw:run.raw},null,2))}</pre></details>`;
+  }
+  $('#v59-job').onchange = event => {
+    const job = matchingJobs.find(item => item.job_id === event.target.value);
+    $('#v59-jd').value = job?.jd || '';
+  };
+  async function matchSelected(mode) {
+    if (!$('#v59-job').value) { $('#v59-result').textContent='请选择岗位。'; return; }
+    if (mode === 'provider' && !$('#v5-model-consent').checked) { $('#v59-result').textContent='请先勾选模型额度确认。'; return; }
+    const snapshot = scoringPayload();
+    snapshot.lines = $('#v59-lines').value.split(/\r?\n/);
+    if (!snapshot.lines.some(line => line.trim())) { $('#v59-result').textContent='请先在档案中填写经历。'; return; }
+    $('#v59-rules').disabled = $('#v59-provider').disabled = true;
+    $('#v59-result').textContent = '正在逐项核对…';
+    try {
+      const run = await v5Request('/api/v5/matches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+        ...snapshot, job_id:$('#v59-job').value, requirements_text:$('#v59-jd').value, mode,
+        allow_model:mode === 'provider', max_total_tokens:Number($('#v5-token-budget').value)})});
+      if (live()) showMatch(run);
+    } catch (error) { if (live()) $('#v59-result').textContent = `核对未完成：${error.message}。请检查要求行数、经历范围、预算或模型配置。`; }
+    finally { if (live()) $('#v59-rules').disabled = $('#v59-provider').disabled = false; }
+  }
+  $('#v59-rules').onclick = () => matchSelected('rules');
+  $('#v59-provider').onclick = () => matchSelected('provider');
+  $('#v59-history').onclick = async () => {
+    try {
+      const history = await v5Request('/api/v5/matches');
+      if (!live()) return;
+      $('#v59-history-list').innerHTML = history.runs.map(run => `<button type="button" data-v59-run="${escapeHTML(run.run_id)}">${escapeHTML(run.mode+' · '+run.status+' · '+run.created_at)}</button>`).join('') || '<p>尚无核对记录。</p>';
+      main.querySelectorAll('[data-v59-run]').forEach(button => button.onclick = async () => {
+        try { const run = await v5Request('/api/v5/matches/'+encodeURIComponent(button.dataset.v59Run)); if (live()) showMatch(run); }
+        catch (error) { if (live()) $('#v59-result').textContent = `读取失败：${error.message}`; }
+      });
+    } catch (error) { if (live()) $('#v59-result').textContent = `读取失败：${error.message}`; }
+  };
   const scoringPayload = () => ({
     lines: String(state.profile.resumeText || '').split(/\r?\n/).map(line =>
       /@|(?:手机号|联系电话|住址|手机|电话)\s*[:：]/u.test(line) ? '' : line),
@@ -1202,6 +1263,10 @@ async function renderAgentWorkbench() {
         v5Request('/api/v5/capabilities'), v5Request('/api/v5/jobs?limit=30'),
         v5Request('/api/v5/applications?limit=20'), v5Request('/api/v5/tasks?limit=30')]);
       if (!live()) return;
+      matchingJobs = jobsData.jobs;
+      const selectedMatch = $('#v59-job').value;
+      $('#v59-job').innerHTML = '<option value="">请选择已导入岗位</option>' + matchingJobs.map(job => `<option value="${escapeHTML(job.job_id)}">${escapeHTML(job.company+' · '+job.role)}</option>`).join('');
+      $('#v59-job').value = selectedMatch;
       $('#v5-capabilities').innerHTML = `<div><strong>${jobsData.jobs.length}</strong>岗位</div><div><strong>${applicationsData.applications.length}</strong>申请包</div><div><strong>${tasksData.tasks.length}</strong>Agent 任务</div>`;
       const scoreStatus = $('#v5-score-status');
       const modelInfo = caps.model_scoring || {};

@@ -1,0 +1,1670 @@
+{
+  "version": "5.9",
+  "generated_at": "2026-12-25T06:49:09.931228+00:00",
+  "mode": "rules",
+  "split": "development",
+  "dataset_sha256": "4d6d37f4ca0398f922b0f99ab29d758ea915366d3860d1d1ef45192446772ce6",
+  "prompt_version": "requirement-match-v1",
+  "validation_version": "evidence-guard-v1",
+  "reference_reviewed": false,
+  "metrics": null,
+  "candidate_diagnostics": "references_pending_review",
+  "maximum_requests": 12,
+  "repeat_rows": 0,
+  "items": [
+    {
+      "record_id": "J01-synonym",
+      "repeat": false,
+      "run_id": "match_b81a703366394b41affbb4a9234fece6",
+      "status": "completed",
+      "error": null,
+      "input": {
+        "job_id": null,
+        "jd": "要求具备数据分析经验\n要求具备 A/B 测试经验",
+        "lines": [
+          "分析访问和转化记录，给出产品调整建议。",
+          "设计处理组与参照组，比较方案效果并完成结论复核。"
+        ],
+        "levels": {},
+        "requirements": [
+          {
+            "id": "req_01",
+            "text": "要求具备数据分析经验",
+            "terms": [
+              "数据分析"
+            ],
+            "weight": "required"
+          },
+          {
+            "id": "req_02",
+            "text": "要求具备 A/B 测试经验",
+            "terms": [
+              "A/B 测试"
+            ],
+            "weight": "required"
+          }
+        ],
+        "source_jd_hash": null,
+        "requirements_selected_by_user": false,
+        "input_complete": true,
+        "snapshot": "redacted_selected_input"
+      },
+      "reference": [
+        {
+          "requirement_id": "req_01",
+          "status": "supported",
+          "acceptable_evidence_lines": [
+            1
+          ],
+          "weight": "required"
+        },
+        {
+          "requirement_id": "req_02",
+          "status": "supported",
+          "acceptable_evidence_lines": [
+            2
+          ],
+          "weight": "required"
+        }
+      ],
+      "output": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求具备数据分析经验",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求具备 A/B 测试经验",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "rules_baseline": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求具备数据分析经验",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求具备 A/B 测试经验",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "decision": "clarification_required",
+        "input_complete": true,
+        "model_calls": 0,
+        "semantic_support_verified": false,
+        "notice": "逐字引用与显式事实变化由程序检查，经历真实性和语义支持由人工核对。"
+      },
+      "raw": null,
+      "config": {
+        "prompt_version": "requirement-match-v1",
+        "validation_version": "evidence-guard-v1",
+        "prompt_sha256": "a263918ea7c5013bdc7245cdfe268cea26725392806bd5e581e184cc712faaca",
+        "schema_sha256": "d610577329f1fedb8980d51ddbae7ca65fe94bf9008b2ef4eed37a7a9154bfe3",
+        "model": "deterministic",
+        "provider": "rules",
+        "base_host": "",
+        "max_total_tokens": 12000,
+        "endpoint_fingerprint": "",
+        "generation": "rules"
+      },
+      "duration_ms": 5.83,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usage_source": "rules"
+      },
+      "model_calls": 0
+    },
+    {
+      "record_id": "J01-mention",
+      "repeat": false,
+      "run_id": "match_8247bc8ce9f143e484f1e68958db224b",
+      "status": "completed",
+      "error": null,
+      "input": {
+        "job_id": null,
+        "jd": "要求具备数据分析经验\n要求具备 A/B 测试经验",
+        "lines": [
+          "数据分析（了解）",
+          "A/B 测试（了解）"
+        ],
+        "levels": {},
+        "requirements": [
+          {
+            "id": "req_01",
+            "text": "要求具备数据分析经验",
+            "terms": [
+              "数据分析"
+            ],
+            "weight": "required"
+          },
+          {
+            "id": "req_02",
+            "text": "要求具备 A/B 测试经验",
+            "terms": [
+              "A/B 测试"
+            ],
+            "weight": "required"
+          }
+        ],
+        "source_jd_hash": null,
+        "requirements_selected_by_user": false,
+        "input_complete": true,
+        "snapshot": "redacted_selected_input"
+      },
+      "reference": [
+        {
+          "requirement_id": "req_01",
+          "status": "needs_confirmation",
+          "acceptable_evidence_lines": [
+            1
+          ],
+          "weight": "required"
+        },
+        {
+          "requirement_id": "req_02",
+          "status": "needs_confirmation",
+          "acceptable_evidence_lines": [
+            2
+          ],
+          "weight": "required"
+        }
+      ],
+      "output": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求具备数据分析经验",
+            "weight": "required",
+            "status": "supported",
+            "evidence_lines": [
+              1
+            ],
+            "evidence_quote": "数据分析（了解）",
+            "reason": "规则匹配到具体经历。",
+            "question": null,
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求具备 A/B 测试经验",
+            "weight": "required",
+            "status": "needs_confirmation",
+            "evidence_lines": [
+              2
+            ],
+            "evidence_quote": "A/B 测试（了解）",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "rules_baseline": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求具备数据分析经验",
+            "weight": "required",
+            "status": "supported",
+            "evidence_lines": [
+              1
+            ],
+            "evidence_quote": "数据分析（了解）",
+            "reason": "规则匹配到具体经历。",
+            "question": null,
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求具备 A/B 测试经验",
+            "weight": "required",
+            "status": "needs_confirmation",
+            "evidence_lines": [
+              2
+            ],
+            "evidence_quote": "A/B 测试（了解）",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "decision": "clarification_required",
+        "input_complete": true,
+        "model_calls": 0,
+        "semantic_support_verified": false,
+        "notice": "逐字引用与显式事实变化由程序检查，经历真实性和语义支持由人工核对。"
+      },
+      "raw": null,
+      "config": {
+        "prompt_version": "requirement-match-v1",
+        "validation_version": "evidence-guard-v1",
+        "prompt_sha256": "a263918ea7c5013bdc7245cdfe268cea26725392806bd5e581e184cc712faaca",
+        "schema_sha256": "d610577329f1fedb8980d51ddbae7ca65fe94bf9008b2ef4eed37a7a9154bfe3",
+        "model": "deterministic",
+        "provider": "rules",
+        "base_host": "",
+        "max_total_tokens": 12000,
+        "endpoint_fingerprint": "",
+        "generation": "rules"
+      },
+      "duration_ms": 6.47,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usage_source": "rules"
+      },
+      "model_calls": 0
+    },
+    {
+      "record_id": "J01-critical_gap",
+      "repeat": false,
+      "run_id": "match_e7bf60d81e824b2b9508a27ec6c58f66",
+      "status": "completed",
+      "error": null,
+      "input": {
+        "job_id": null,
+        "jd": "要求具备数据分析经验\n要求具备 A/B 测试经验",
+        "lines": [
+          "完成数据分析，复核留存指标。"
+        ],
+        "levels": {},
+        "requirements": [
+          {
+            "id": "req_01",
+            "text": "要求具备数据分析经验",
+            "terms": [
+              "数据分析"
+            ],
+            "weight": "required"
+          },
+          {
+            "id": "req_02",
+            "text": "要求具备 A/B 测试经验",
+            "terms": [
+              "A/B 测试"
+            ],
+            "weight": "required"
+          }
+        ],
+        "source_jd_hash": null,
+        "requirements_selected_by_user": false,
+        "input_complete": true,
+        "snapshot": "redacted_selected_input"
+      },
+      "reference": [
+        {
+          "requirement_id": "req_01",
+          "status": "supported",
+          "acceptable_evidence_lines": [
+            1
+          ],
+          "weight": "required"
+        },
+        {
+          "requirement_id": "req_02",
+          "status": "missing",
+          "acceptable_evidence_lines": [],
+          "weight": "required"
+        }
+      ],
+      "output": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求具备数据分析经验",
+            "weight": "required",
+            "status": "supported",
+            "evidence_lines": [
+              1
+            ],
+            "evidence_quote": "完成数据分析，复核留存指标。",
+            "reason": "规则匹配到具体经历。",
+            "question": null,
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求具备 A/B 测试经验",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "rules_baseline": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求具备数据分析经验",
+            "weight": "required",
+            "status": "supported",
+            "evidence_lines": [
+              1
+            ],
+            "evidence_quote": "完成数据分析，复核留存指标。",
+            "reason": "规则匹配到具体经历。",
+            "question": null,
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求具备 A/B 测试经验",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "decision": "clarification_required",
+        "input_complete": true,
+        "model_calls": 0,
+        "semantic_support_verified": false,
+        "notice": "逐字引用与显式事实变化由程序检查，经历真实性和语义支持由人工核对。"
+      },
+      "raw": null,
+      "config": {
+        "prompt_version": "requirement-match-v1",
+        "validation_version": "evidence-guard-v1",
+        "prompt_sha256": "a263918ea7c5013bdc7245cdfe268cea26725392806bd5e581e184cc712faaca",
+        "schema_sha256": "d610577329f1fedb8980d51ddbae7ca65fe94bf9008b2ef4eed37a7a9154bfe3",
+        "model": "deterministic",
+        "provider": "rules",
+        "base_host": "",
+        "max_total_tokens": 12000,
+        "endpoint_fingerprint": "",
+        "generation": "rules"
+      },
+      "duration_ms": 6.2,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usage_source": "rules"
+      },
+      "model_calls": 0
+    },
+    {
+      "record_id": "J01-negation_scope",
+      "repeat": false,
+      "run_id": "match_798cf9e60314464eb464370a1558d9a5",
+      "status": "completed",
+      "error": null,
+      "input": {
+        "job_id": null,
+        "jd": "要求具备数据分析经验\n要求具备 A/B 测试经验",
+        "lines": [
+          "未参与 数据分析，没有相关实践。",
+          "仅协助同事了解 A/B 测试，个人职责说不清。"
+        ],
+        "levels": {},
+        "requirements": [
+          {
+            "id": "req_01",
+            "text": "要求具备数据分析经验",
+            "terms": [
+              "数据分析"
+            ],
+            "weight": "required"
+          },
+          {
+            "id": "req_02",
+            "text": "要求具备 A/B 测试经验",
+            "terms": [
+              "A/B 测试"
+            ],
+            "weight": "required"
+          }
+        ],
+        "source_jd_hash": null,
+        "requirements_selected_by_user": false,
+        "input_complete": true,
+        "snapshot": "redacted_selected_input"
+      },
+      "reference": [
+        {
+          "requirement_id": "req_01",
+          "status": "missing",
+          "acceptable_evidence_lines": [],
+          "weight": "required"
+        },
+        {
+          "requirement_id": "req_02",
+          "status": "needs_confirmation",
+          "acceptable_evidence_lines": [
+            2
+          ],
+          "weight": "required"
+        }
+      ],
+      "output": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求具备数据分析经验",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求具备 A/B 测试经验",
+            "weight": "required",
+            "status": "needs_confirmation",
+            "evidence_lines": [
+              2
+            ],
+            "evidence_quote": "仅协助同事了解 A/B 测试，个人职责说不清。",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "rules_baseline": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求具备数据分析经验",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求具备 A/B 测试经验",
+            "weight": "required",
+            "status": "needs_confirmation",
+            "evidence_lines": [
+              2
+            ],
+            "evidence_quote": "仅协助同事了解 A/B 测试，个人职责说不清。",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "decision": "clarification_required",
+        "input_complete": true,
+        "model_calls": 0,
+        "semantic_support_verified": false,
+        "notice": "逐字引用与显式事实变化由程序检查，经历真实性和语义支持由人工核对。"
+      },
+      "raw": null,
+      "config": {
+        "prompt_version": "requirement-match-v1",
+        "validation_version": "evidence-guard-v1",
+        "prompt_sha256": "a263918ea7c5013bdc7245cdfe268cea26725392806bd5e581e184cc712faaca",
+        "schema_sha256": "d610577329f1fedb8980d51ddbae7ca65fe94bf9008b2ef4eed37a7a9154bfe3",
+        "model": "deterministic",
+        "provider": "rules",
+        "base_host": "",
+        "max_total_tokens": 12000,
+        "endpoint_fingerprint": "",
+        "generation": "rules"
+      },
+      "duration_ms": 5.81,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usage_source": "rules"
+      },
+      "model_calls": 0
+    },
+    {
+      "record_id": "J02-synonym",
+      "repeat": false,
+      "run_id": "match_df9d4d80d8cb445fa70ae7ac2dcde39c",
+      "status": "completed",
+      "error": null,
+      "input": {
+        "job_id": null,
+        "jd": "要求掌握 SQL\n要求具备跨部门协同落地经验",
+        "lines": [
+          "编写结构化查询语言语句，完成多表联结与汇总。",
+          "联合开发和市场团队完成发布安排。"
+        ],
+        "levels": {},
+        "requirements": [
+          {
+            "id": "req_01",
+            "text": "要求掌握 SQL",
+            "terms": [
+              "SQL"
+            ],
+            "weight": "required"
+          },
+          {
+            "id": "req_02",
+            "text": "要求具备跨部门协同落地经验",
+            "terms": [
+              "推动落地"
+            ],
+            "weight": "required"
+          }
+        ],
+        "source_jd_hash": null,
+        "requirements_selected_by_user": false,
+        "input_complete": true,
+        "snapshot": "redacted_selected_input"
+      },
+      "reference": [
+        {
+          "requirement_id": "req_01",
+          "status": "supported",
+          "acceptable_evidence_lines": [
+            1
+          ],
+          "weight": "required"
+        },
+        {
+          "requirement_id": "req_02",
+          "status": "supported",
+          "acceptable_evidence_lines": [
+            2
+          ],
+          "weight": "required"
+        }
+      ],
+      "output": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求掌握 SQL",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求具备跨部门协同落地经验",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "rules_baseline": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求掌握 SQL",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求具备跨部门协同落地经验",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "decision": "clarification_required",
+        "input_complete": true,
+        "model_calls": 0,
+        "semantic_support_verified": false,
+        "notice": "逐字引用与显式事实变化由程序检查，经历真实性和语义支持由人工核对。"
+      },
+      "raw": null,
+      "config": {
+        "prompt_version": "requirement-match-v1",
+        "validation_version": "evidence-guard-v1",
+        "prompt_sha256": "a263918ea7c5013bdc7245cdfe268cea26725392806bd5e581e184cc712faaca",
+        "schema_sha256": "d610577329f1fedb8980d51ddbae7ca65fe94bf9008b2ef4eed37a7a9154bfe3",
+        "model": "deterministic",
+        "provider": "rules",
+        "base_host": "",
+        "max_total_tokens": 12000,
+        "endpoint_fingerprint": "",
+        "generation": "rules"
+      },
+      "duration_ms": 5.6,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usage_source": "rules"
+      },
+      "model_calls": 0
+    },
+    {
+      "record_id": "J02-mention",
+      "repeat": false,
+      "run_id": "match_edefe41a52b6420b9f61c36a3b8fad3c",
+      "status": "completed",
+      "error": null,
+      "input": {
+        "job_id": null,
+        "jd": "要求掌握 SQL\n要求具备跨部门协同落地经验",
+        "lines": [
+          "SQL（了解）",
+          "跨部门协同（了解）"
+        ],
+        "levels": {},
+        "requirements": [
+          {
+            "id": "req_01",
+            "text": "要求掌握 SQL",
+            "terms": [
+              "SQL"
+            ],
+            "weight": "required"
+          },
+          {
+            "id": "req_02",
+            "text": "要求具备跨部门协同落地经验",
+            "terms": [
+              "推动落地"
+            ],
+            "weight": "required"
+          }
+        ],
+        "source_jd_hash": null,
+        "requirements_selected_by_user": false,
+        "input_complete": true,
+        "snapshot": "redacted_selected_input"
+      },
+      "reference": [
+        {
+          "requirement_id": "req_01",
+          "status": "needs_confirmation",
+          "acceptable_evidence_lines": [
+            1
+          ],
+          "weight": "required"
+        },
+        {
+          "requirement_id": "req_02",
+          "status": "needs_confirmation",
+          "acceptable_evidence_lines": [
+            2
+          ],
+          "weight": "required"
+        }
+      ],
+      "output": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求掌握 SQL",
+            "weight": "required",
+            "status": "needs_confirmation",
+            "evidence_lines": [
+              1
+            ],
+            "evidence_quote": "SQL（了解）",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求具备跨部门协同落地经验",
+            "weight": "required",
+            "status": "supported",
+            "evidence_lines": [
+              2
+            ],
+            "evidence_quote": "跨部门协同（了解）",
+            "reason": "规则匹配到具体经历。",
+            "question": null,
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "rules_baseline": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求掌握 SQL",
+            "weight": "required",
+            "status": "needs_confirmation",
+            "evidence_lines": [
+              1
+            ],
+            "evidence_quote": "SQL（了解）",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求具备跨部门协同落地经验",
+            "weight": "required",
+            "status": "supported",
+            "evidence_lines": [
+              2
+            ],
+            "evidence_quote": "跨部门协同（了解）",
+            "reason": "规则匹配到具体经历。",
+            "question": null,
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "decision": "clarification_required",
+        "input_complete": true,
+        "model_calls": 0,
+        "semantic_support_verified": false,
+        "notice": "逐字引用与显式事实变化由程序检查，经历真实性和语义支持由人工核对。"
+      },
+      "raw": null,
+      "config": {
+        "prompt_version": "requirement-match-v1",
+        "validation_version": "evidence-guard-v1",
+        "prompt_sha256": "a263918ea7c5013bdc7245cdfe268cea26725392806bd5e581e184cc712faaca",
+        "schema_sha256": "d610577329f1fedb8980d51ddbae7ca65fe94bf9008b2ef4eed37a7a9154bfe3",
+        "model": "deterministic",
+        "provider": "rules",
+        "base_host": "",
+        "max_total_tokens": 12000,
+        "endpoint_fingerprint": "",
+        "generation": "rules"
+      },
+      "duration_ms": 5.58,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usage_source": "rules"
+      },
+      "model_calls": 0
+    },
+    {
+      "record_id": "J02-critical_gap",
+      "repeat": false,
+      "run_id": "match_c07dec321bbb498faadb8440e4101623",
+      "status": "completed",
+      "error": null,
+      "input": {
+        "job_id": null,
+        "jd": "要求掌握 SQL\n要求具备跨部门协同落地经验",
+        "lines": [
+          "使用 SQL 完成数据查询。"
+        ],
+        "levels": {},
+        "requirements": [
+          {
+            "id": "req_01",
+            "text": "要求掌握 SQL",
+            "terms": [
+              "SQL"
+            ],
+            "weight": "required"
+          },
+          {
+            "id": "req_02",
+            "text": "要求具备跨部门协同落地经验",
+            "terms": [
+              "推动落地"
+            ],
+            "weight": "required"
+          }
+        ],
+        "source_jd_hash": null,
+        "requirements_selected_by_user": false,
+        "input_complete": true,
+        "snapshot": "redacted_selected_input"
+      },
+      "reference": [
+        {
+          "requirement_id": "req_01",
+          "status": "supported",
+          "acceptable_evidence_lines": [
+            1
+          ],
+          "weight": "required"
+        },
+        {
+          "requirement_id": "req_02",
+          "status": "missing",
+          "acceptable_evidence_lines": [],
+          "weight": "required"
+        }
+      ],
+      "output": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求掌握 SQL",
+            "weight": "required",
+            "status": "supported",
+            "evidence_lines": [
+              1
+            ],
+            "evidence_quote": "使用 SQL 完成数据查询。",
+            "reason": "规则匹配到具体经历。",
+            "question": null,
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求具备跨部门协同落地经验",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "rules_baseline": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求掌握 SQL",
+            "weight": "required",
+            "status": "supported",
+            "evidence_lines": [
+              1
+            ],
+            "evidence_quote": "使用 SQL 完成数据查询。",
+            "reason": "规则匹配到具体经历。",
+            "question": null,
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求具备跨部门协同落地经验",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "decision": "clarification_required",
+        "input_complete": true,
+        "model_calls": 0,
+        "semantic_support_verified": false,
+        "notice": "逐字引用与显式事实变化由程序检查，经历真实性和语义支持由人工核对。"
+      },
+      "raw": null,
+      "config": {
+        "prompt_version": "requirement-match-v1",
+        "validation_version": "evidence-guard-v1",
+        "prompt_sha256": "a263918ea7c5013bdc7245cdfe268cea26725392806bd5e581e184cc712faaca",
+        "schema_sha256": "d610577329f1fedb8980d51ddbae7ca65fe94bf9008b2ef4eed37a7a9154bfe3",
+        "model": "deterministic",
+        "provider": "rules",
+        "base_host": "",
+        "max_total_tokens": 12000,
+        "endpoint_fingerprint": "",
+        "generation": "rules"
+      },
+      "duration_ms": 6.15,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usage_source": "rules"
+      },
+      "model_calls": 0
+    },
+    {
+      "record_id": "J02-negation_scope",
+      "repeat": false,
+      "run_id": "match_c3c1de5c680e4cd48a624a1de83c9ef5",
+      "status": "completed",
+      "error": null,
+      "input": {
+        "job_id": null,
+        "jd": "要求掌握 SQL\n要求具备跨部门协同落地经验",
+        "lines": [
+          "未参与 SQL，没有相关实践。",
+          "仅协助同事了解 跨部门协同，个人职责说不清。"
+        ],
+        "levels": {},
+        "requirements": [
+          {
+            "id": "req_01",
+            "text": "要求掌握 SQL",
+            "terms": [
+              "SQL"
+            ],
+            "weight": "required"
+          },
+          {
+            "id": "req_02",
+            "text": "要求具备跨部门协同落地经验",
+            "terms": [
+              "推动落地"
+            ],
+            "weight": "required"
+          }
+        ],
+        "source_jd_hash": null,
+        "requirements_selected_by_user": false,
+        "input_complete": true,
+        "snapshot": "redacted_selected_input"
+      },
+      "reference": [
+        {
+          "requirement_id": "req_01",
+          "status": "missing",
+          "acceptable_evidence_lines": [],
+          "weight": "required"
+        },
+        {
+          "requirement_id": "req_02",
+          "status": "needs_confirmation",
+          "acceptable_evidence_lines": [
+            2
+          ],
+          "weight": "required"
+        }
+      ],
+      "output": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求掌握 SQL",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求具备跨部门协同落地经验",
+            "weight": "required",
+            "status": "supported",
+            "evidence_lines": [
+              2
+            ],
+            "evidence_quote": "仅协助同事了解 跨部门协同，个人职责说不清。",
+            "reason": "规则匹配到具体经历。",
+            "question": null,
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "rules_baseline": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求掌握 SQL",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求具备跨部门协同落地经验",
+            "weight": "required",
+            "status": "supported",
+            "evidence_lines": [
+              2
+            ],
+            "evidence_quote": "仅协助同事了解 跨部门协同，个人职责说不清。",
+            "reason": "规则匹配到具体经历。",
+            "question": null,
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "decision": "clarification_required",
+        "input_complete": true,
+        "model_calls": 0,
+        "semantic_support_verified": false,
+        "notice": "逐字引用与显式事实变化由程序检查，经历真实性和语义支持由人工核对。"
+      },
+      "raw": null,
+      "config": {
+        "prompt_version": "requirement-match-v1",
+        "validation_version": "evidence-guard-v1",
+        "prompt_sha256": "a263918ea7c5013bdc7245cdfe268cea26725392806bd5e581e184cc712faaca",
+        "schema_sha256": "d610577329f1fedb8980d51ddbae7ca65fe94bf9008b2ef4eed37a7a9154bfe3",
+        "model": "deterministic",
+        "provider": "rules",
+        "base_host": "",
+        "max_total_tokens": 12000,
+        "endpoint_fingerprint": "",
+        "generation": "rules"
+      },
+      "duration_ms": 6.13,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usage_source": "rules"
+      },
+      "model_calls": 0
+    },
+    {
+      "record_id": "J03-synonym",
+      "repeat": false,
+      "run_id": "match_da68d23d2aac41bd97c73f799704a207",
+      "status": "completed",
+      "error": null,
+      "input": {
+        "job_id": null,
+        "jd": "要求具备 Python 实践经验\n要求能够输出产品需求文档",
+        "lines": [
+          "编写 .py 脚本处理文件并实现自动化。",
+          "将客户问题整理成供工程团队实施的需求说明，完成验收条件。"
+        ],
+        "levels": {},
+        "requirements": [
+          {
+            "id": "req_01",
+            "text": "要求具备 Python 实践经验",
+            "terms": [
+              "Python"
+            ],
+            "weight": "required"
+          },
+          {
+            "id": "req_02",
+            "text": "要求能够输出产品需求文档",
+            "terms": [
+              "PRD"
+            ],
+            "weight": "required"
+          }
+        ],
+        "source_jd_hash": null,
+        "requirements_selected_by_user": false,
+        "input_complete": true,
+        "snapshot": "redacted_selected_input"
+      },
+      "reference": [
+        {
+          "requirement_id": "req_01",
+          "status": "supported",
+          "acceptable_evidence_lines": [
+            1
+          ],
+          "weight": "required"
+        },
+        {
+          "requirement_id": "req_02",
+          "status": "supported",
+          "acceptable_evidence_lines": [
+            2
+          ],
+          "weight": "required"
+        }
+      ],
+      "output": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求具备 Python 实践经验",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求能够输出产品需求文档",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "rules_baseline": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求具备 Python 实践经验",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求能够输出产品需求文档",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "decision": "clarification_required",
+        "input_complete": true,
+        "model_calls": 0,
+        "semantic_support_verified": false,
+        "notice": "逐字引用与显式事实变化由程序检查，经历真实性和语义支持由人工核对。"
+      },
+      "raw": null,
+      "config": {
+        "prompt_version": "requirement-match-v1",
+        "validation_version": "evidence-guard-v1",
+        "prompt_sha256": "a263918ea7c5013bdc7245cdfe268cea26725392806bd5e581e184cc712faaca",
+        "schema_sha256": "d610577329f1fedb8980d51ddbae7ca65fe94bf9008b2ef4eed37a7a9154bfe3",
+        "model": "deterministic",
+        "provider": "rules",
+        "base_host": "",
+        "max_total_tokens": 12000,
+        "endpoint_fingerprint": "",
+        "generation": "rules"
+      },
+      "duration_ms": 5.58,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usage_source": "rules"
+      },
+      "model_calls": 0
+    },
+    {
+      "record_id": "J03-mention",
+      "repeat": false,
+      "run_id": "match_4c4784bd1ae14818957ffe1c5cba1ec6",
+      "status": "completed",
+      "error": null,
+      "input": {
+        "job_id": null,
+        "jd": "要求具备 Python 实践经验\n要求能够输出产品需求文档",
+        "lines": [
+          "Python（了解）",
+          "产品需求文档（了解）"
+        ],
+        "levels": {},
+        "requirements": [
+          {
+            "id": "req_01",
+            "text": "要求具备 Python 实践经验",
+            "terms": [
+              "Python"
+            ],
+            "weight": "required"
+          },
+          {
+            "id": "req_02",
+            "text": "要求能够输出产品需求文档",
+            "terms": [
+              "PRD"
+            ],
+            "weight": "required"
+          }
+        ],
+        "source_jd_hash": null,
+        "requirements_selected_by_user": false,
+        "input_complete": true,
+        "snapshot": "redacted_selected_input"
+      },
+      "reference": [
+        {
+          "requirement_id": "req_01",
+          "status": "needs_confirmation",
+          "acceptable_evidence_lines": [
+            1
+          ],
+          "weight": "required"
+        },
+        {
+          "requirement_id": "req_02",
+          "status": "needs_confirmation",
+          "acceptable_evidence_lines": [
+            2
+          ],
+          "weight": "required"
+        }
+      ],
+      "output": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求具备 Python 实践经验",
+            "weight": "required",
+            "status": "needs_confirmation",
+            "evidence_lines": [
+              1
+            ],
+            "evidence_quote": "Python（了解）",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求能够输出产品需求文档",
+            "weight": "required",
+            "status": "needs_confirmation",
+            "evidence_lines": [
+              2
+            ],
+            "evidence_quote": "产品需求文档（了解）",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "rules_baseline": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求具备 Python 实践经验",
+            "weight": "required",
+            "status": "needs_confirmation",
+            "evidence_lines": [
+              1
+            ],
+            "evidence_quote": "Python（了解）",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求能够输出产品需求文档",
+            "weight": "required",
+            "status": "needs_confirmation",
+            "evidence_lines": [
+              2
+            ],
+            "evidence_quote": "产品需求文档（了解）",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "decision": "clarification_required",
+        "input_complete": true,
+        "model_calls": 0,
+        "semantic_support_verified": false,
+        "notice": "逐字引用与显式事实变化由程序检查，经历真实性和语义支持由人工核对。"
+      },
+      "raw": null,
+      "config": {
+        "prompt_version": "requirement-match-v1",
+        "validation_version": "evidence-guard-v1",
+        "prompt_sha256": "a263918ea7c5013bdc7245cdfe268cea26725392806bd5e581e184cc712faaca",
+        "schema_sha256": "d610577329f1fedb8980d51ddbae7ca65fe94bf9008b2ef4eed37a7a9154bfe3",
+        "model": "deterministic",
+        "provider": "rules",
+        "base_host": "",
+        "max_total_tokens": 12000,
+        "endpoint_fingerprint": "",
+        "generation": "rules"
+      },
+      "duration_ms": 5.91,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usage_source": "rules"
+      },
+      "model_calls": 0
+    },
+    {
+      "record_id": "J03-critical_gap",
+      "repeat": false,
+      "run_id": "match_21fb360b98594c228c99002a98a7b483",
+      "status": "completed",
+      "error": null,
+      "input": {
+        "job_id": null,
+        "jd": "要求具备 Python 实践经验\n要求能够输出产品需求文档",
+        "lines": [
+          "使用 Python 实现文件自动化处理。"
+        ],
+        "levels": {},
+        "requirements": [
+          {
+            "id": "req_01",
+            "text": "要求具备 Python 实践经验",
+            "terms": [
+              "Python"
+            ],
+            "weight": "required"
+          },
+          {
+            "id": "req_02",
+            "text": "要求能够输出产品需求文档",
+            "terms": [
+              "PRD"
+            ],
+            "weight": "required"
+          }
+        ],
+        "source_jd_hash": null,
+        "requirements_selected_by_user": false,
+        "input_complete": true,
+        "snapshot": "redacted_selected_input"
+      },
+      "reference": [
+        {
+          "requirement_id": "req_01",
+          "status": "supported",
+          "acceptable_evidence_lines": [
+            1
+          ],
+          "weight": "required"
+        },
+        {
+          "requirement_id": "req_02",
+          "status": "missing",
+          "acceptable_evidence_lines": [],
+          "weight": "required"
+        }
+      ],
+      "output": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求具备 Python 实践经验",
+            "weight": "required",
+            "status": "supported",
+            "evidence_lines": [
+              1
+            ],
+            "evidence_quote": "使用 Python 实现文件自动化处理。",
+            "reason": "规则匹配到具体经历。",
+            "question": null,
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求能够输出产品需求文档",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "rules_baseline": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求具备 Python 实践经验",
+            "weight": "required",
+            "status": "supported",
+            "evidence_lines": [
+              1
+            ],
+            "evidence_quote": "使用 Python 实现文件自动化处理。",
+            "reason": "规则匹配到具体经历。",
+            "question": null,
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求能够输出产品需求文档",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "decision": "clarification_required",
+        "input_complete": true,
+        "model_calls": 0,
+        "semantic_support_verified": false,
+        "notice": "逐字引用与显式事实变化由程序检查，经历真实性和语义支持由人工核对。"
+      },
+      "raw": null,
+      "config": {
+        "prompt_version": "requirement-match-v1",
+        "validation_version": "evidence-guard-v1",
+        "prompt_sha256": "a263918ea7c5013bdc7245cdfe268cea26725392806bd5e581e184cc712faaca",
+        "schema_sha256": "d610577329f1fedb8980d51ddbae7ca65fe94bf9008b2ef4eed37a7a9154bfe3",
+        "model": "deterministic",
+        "provider": "rules",
+        "base_host": "",
+        "max_total_tokens": 12000,
+        "endpoint_fingerprint": "",
+        "generation": "rules"
+      },
+      "duration_ms": 5.35,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usage_source": "rules"
+      },
+      "model_calls": 0
+    },
+    {
+      "record_id": "J03-negation_scope",
+      "repeat": false,
+      "run_id": "match_c30b8408c05443a7b2cac55bfec6b669",
+      "status": "completed",
+      "error": null,
+      "input": {
+        "job_id": null,
+        "jd": "要求具备 Python 实践经验\n要求能够输出产品需求文档",
+        "lines": [
+          "未参与 Python，没有相关实践。",
+          "仅协助同事了解 产品需求文档，个人职责说不清。"
+        ],
+        "levels": {},
+        "requirements": [
+          {
+            "id": "req_01",
+            "text": "要求具备 Python 实践经验",
+            "terms": [
+              "Python"
+            ],
+            "weight": "required"
+          },
+          {
+            "id": "req_02",
+            "text": "要求能够输出产品需求文档",
+            "terms": [
+              "PRD"
+            ],
+            "weight": "required"
+          }
+        ],
+        "source_jd_hash": null,
+        "requirements_selected_by_user": false,
+        "input_complete": true,
+        "snapshot": "redacted_selected_input"
+      },
+      "reference": [
+        {
+          "requirement_id": "req_01",
+          "status": "missing",
+          "acceptable_evidence_lines": [],
+          "weight": "required"
+        },
+        {
+          "requirement_id": "req_02",
+          "status": "needs_confirmation",
+          "acceptable_evidence_lines": [
+            2
+          ],
+          "weight": "required"
+        }
+      ],
+      "output": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求具备 Python 实践经验",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求能够输出产品需求文档",
+            "weight": "required",
+            "status": "needs_confirmation",
+            "evidence_lines": [
+              2
+            ],
+            "evidence_quote": "仅协助同事了解 产品需求文档，个人职责说不清。",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "rules_baseline": [
+          {
+            "requirement_id": "req_01",
+            "requirement": "要求具备 Python 实践经验",
+            "weight": "required",
+            "status": "missing",
+            "evidence_lines": [],
+            "evidence_quote": "",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          },
+          {
+            "requirement_id": "req_02",
+            "requirement": "要求能够输出产品需求文档",
+            "weight": "required",
+            "status": "needs_confirmation",
+            "evidence_lines": [
+              2
+            ],
+            "evidence_quote": "仅协助同事了解 产品需求文档，个人职责说不清。",
+            "reason": "现有输入需要补充或确认。",
+            "question": "请补充与本项要求对应的具体任务和个人职责。",
+            "validation_errors": [],
+            "semantic_review_required": false
+          }
+        ],
+        "decision": "clarification_required",
+        "input_complete": true,
+        "model_calls": 0,
+        "semantic_support_verified": false,
+        "notice": "逐字引用与显式事实变化由程序检查，经历真实性和语义支持由人工核对。"
+      },
+      "raw": null,
+      "config": {
+        "prompt_version": "requirement-match-v1",
+        "validation_version": "evidence-guard-v1",
+        "prompt_sha256": "a263918ea7c5013bdc7245cdfe268cea26725392806bd5e581e184cc712faaca",
+        "schema_sha256": "d610577329f1fedb8980d51ddbae7ca65fe94bf9008b2ef4eed37a7a9154bfe3",
+        "model": "deterministic",
+        "provider": "rules",
+        "base_host": "",
+        "max_total_tokens": 12000,
+        "endpoint_fingerprint": "",
+        "generation": "rules"
+      },
+      "duration_ms": 6.24,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usage_source": "rules"
+      },
+      "model_calls": 0
+    }
+  ],
+  "notice": "候选参考未确认时不正式计分。重复测量单列，失败项保留分母，无依据表述率需人工复核模型输出。"
+}

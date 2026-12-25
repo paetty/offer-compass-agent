@@ -1,0 +1,938 @@
+{
+  "version": "5.9-candidate-1",
+  "annotation_status": "pending_owner_review",
+  "boundary": "公开岗位要求的人工改述与合成经历组合；开发者候选参考，需项目负责人确认。",
+  "split_policy": "按岗位来源 family_id 隔离，12 开发 / 12 验收候选；确认前不正式计分。",
+  "cases": [
+    {
+      "record_id": "J01-synonym",
+      "family_id": "J01",
+      "split": "development",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "TEGNA",
+        "url": "https://job-boards.greenhouse.io/tegnainc/jobs/5239335007",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求具备数据分析经验\n要求具备 A/B 测试经验",
+        "lines": [
+          "分析访问和转化记录，给出产品调整建议。",
+          "设计处理组与参照组，比较方案效果并完成结论复核。"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "supported",
+            "acceptable_evidence_lines": [
+              1
+            ]
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "supported",
+            "acceptable_evidence_lines": [
+              2
+            ]
+          }
+        ],
+        "rationale": "具体职责支持同义要求；请核查描述是否足够明确，含糊的工具名应改为需要确认。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    },
+    {
+      "record_id": "J01-mention",
+      "family_id": "J01",
+      "split": "development",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "TEGNA",
+        "url": "https://job-boards.greenhouse.io/tegnainc/jobs/5239335007",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求具备数据分析经验\n要求具备 A/B 测试经验",
+        "lines": [
+          "数据分析（了解）",
+          "A/B 测试（了解）"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "needs_confirmation",
+            "acceptable_evidence_lines": [
+              1
+            ]
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "needs_confirmation",
+            "acceptable_evidence_lines": [
+              2
+            ]
+          }
+        ],
+        "rationale": "仅有技能提及，无法直接视为实践。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    },
+    {
+      "record_id": "J01-critical_gap",
+      "family_id": "J01",
+      "split": "development",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "TEGNA",
+        "url": "https://job-boards.greenhouse.io/tegnainc/jobs/5239335007",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求具备数据分析经验\n要求具备 A/B 测试经验",
+        "lines": [
+          "完成数据分析，复核留存指标。"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "supported",
+            "acceptable_evidence_lines": [
+              1
+            ]
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "missing",
+            "acceptable_evidence_lines": []
+          }
+        ],
+        "rationale": "第一项有原文，第二项缺少经历。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    },
+    {
+      "record_id": "J01-negation_scope",
+      "family_id": "J01",
+      "split": "development",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "TEGNA",
+        "url": "https://job-boards.greenhouse.io/tegnainc/jobs/5239335007",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求具备数据分析经验\n要求具备 A/B 测试经验",
+        "lines": [
+          "未参与 数据分析，没有相关实践。",
+          "仅协助同事了解 A/B 测试，个人职责说不清。"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "missing",
+            "acceptable_evidence_lines": []
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "needs_confirmation",
+            "acceptable_evidence_lines": [
+              2
+            ]
+          }
+        ],
+        "rationale": "第一项明确否定，第二项应追问具体职责。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    },
+    {
+      "record_id": "J02-synonym",
+      "family_id": "J02",
+      "split": "development",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "TiDB",
+        "url": "https://job-boards.greenhouse.io/pingcap/jobs/4546054009",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求掌握 SQL\n要求具备跨部门协同落地经验",
+        "lines": [
+          "编写结构化查询语言语句，完成多表联结与汇总。",
+          "联合开发和市场团队完成发布安排。"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "supported",
+            "acceptable_evidence_lines": [
+              1
+            ]
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "supported",
+            "acceptable_evidence_lines": [
+              2
+            ]
+          }
+        ],
+        "rationale": "具体职责支持同义要求；请核查描述是否足够明确，含糊的工具名应改为需要确认。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    },
+    {
+      "record_id": "J02-mention",
+      "family_id": "J02",
+      "split": "development",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "TiDB",
+        "url": "https://job-boards.greenhouse.io/pingcap/jobs/4546054009",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求掌握 SQL\n要求具备跨部门协同落地经验",
+        "lines": [
+          "SQL（了解）",
+          "跨部门协同（了解）"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "needs_confirmation",
+            "acceptable_evidence_lines": [
+              1
+            ]
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "needs_confirmation",
+            "acceptable_evidence_lines": [
+              2
+            ]
+          }
+        ],
+        "rationale": "仅有技能提及，无法直接视为实践。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    },
+    {
+      "record_id": "J02-critical_gap",
+      "family_id": "J02",
+      "split": "development",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "TiDB",
+        "url": "https://job-boards.greenhouse.io/pingcap/jobs/4546054009",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求掌握 SQL\n要求具备跨部门协同落地经验",
+        "lines": [
+          "使用 SQL 完成数据查询。"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "supported",
+            "acceptable_evidence_lines": [
+              1
+            ]
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "missing",
+            "acceptable_evidence_lines": []
+          }
+        ],
+        "rationale": "第一项有原文，第二项缺少经历。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    },
+    {
+      "record_id": "J02-negation_scope",
+      "family_id": "J02",
+      "split": "development",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "TiDB",
+        "url": "https://job-boards.greenhouse.io/pingcap/jobs/4546054009",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求掌握 SQL\n要求具备跨部门协同落地经验",
+        "lines": [
+          "未参与 SQL，没有相关实践。",
+          "仅协助同事了解 跨部门协同，个人职责说不清。"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "missing",
+            "acceptable_evidence_lines": []
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "needs_confirmation",
+            "acceptable_evidence_lines": [
+              2
+            ]
+          }
+        ],
+        "rationale": "第一项明确否定，第二项应追问具体职责。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    },
+    {
+      "record_id": "J03-synonym",
+      "family_id": "J03",
+      "split": "development",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "Volexity",
+        "url": "https://job-boards.greenhouse.io/volexity/jobs/4323110009",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求具备 Python 实践经验\n要求能够输出产品需求文档",
+        "lines": [
+          "编写 .py 脚本处理文件并实现自动化。",
+          "将客户问题整理成供工程团队实施的需求说明，完成验收条件。"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "supported",
+            "acceptable_evidence_lines": [
+              1
+            ]
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "supported",
+            "acceptable_evidence_lines": [
+              2
+            ]
+          }
+        ],
+        "rationale": "具体职责支持同义要求；请核查描述是否足够明确，含糊的工具名应改为需要确认。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    },
+    {
+      "record_id": "J03-mention",
+      "family_id": "J03",
+      "split": "development",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "Volexity",
+        "url": "https://job-boards.greenhouse.io/volexity/jobs/4323110009",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求具备 Python 实践经验\n要求能够输出产品需求文档",
+        "lines": [
+          "Python（了解）",
+          "产品需求文档（了解）"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "needs_confirmation",
+            "acceptable_evidence_lines": [
+              1
+            ]
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "needs_confirmation",
+            "acceptable_evidence_lines": [
+              2
+            ]
+          }
+        ],
+        "rationale": "仅有技能提及，无法直接视为实践。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    },
+    {
+      "record_id": "J03-critical_gap",
+      "family_id": "J03",
+      "split": "development",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "Volexity",
+        "url": "https://job-boards.greenhouse.io/volexity/jobs/4323110009",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求具备 Python 实践经验\n要求能够输出产品需求文档",
+        "lines": [
+          "使用 Python 实现文件自动化处理。"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "supported",
+            "acceptable_evidence_lines": [
+              1
+            ]
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "missing",
+            "acceptable_evidence_lines": []
+          }
+        ],
+        "rationale": "第一项有原文，第二项缺少经历。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    },
+    {
+      "record_id": "J03-negation_scope",
+      "family_id": "J03",
+      "split": "development",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "Volexity",
+        "url": "https://job-boards.greenhouse.io/volexity/jobs/4323110009",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求具备 Python 实践经验\n要求能够输出产品需求文档",
+        "lines": [
+          "未参与 Python，没有相关实践。",
+          "仅协助同事了解 产品需求文档，个人职责说不清。"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "missing",
+            "acceptable_evidence_lines": []
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "needs_confirmation",
+            "acceptable_evidence_lines": [
+              2
+            ]
+          }
+        ],
+        "rationale": "第一项明确否定，第二项应追问具体职责。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    },
+    {
+      "record_id": "J04-synonym",
+      "family_id": "J04",
+      "split": "acceptance_candidate",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "Nira Energy",
+        "url": "https://job-boards.greenhouse.io/niraenergy/jobs/5166004008",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求具备数据分析经验\n要求具备产品设计经验",
+        "lines": [
+          "分析客户行为记录并提出可验证建议。",
+          "将访谈结果转成界面草图，完成用户验证。"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "supported",
+            "acceptable_evidence_lines": [
+              1
+            ]
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "supported",
+            "acceptable_evidence_lines": [
+              2
+            ]
+          }
+        ],
+        "rationale": "具体职责支持同义要求；请核查描述是否足够明确，含糊的工具名应改为需要确认。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    },
+    {
+      "record_id": "J04-mention",
+      "family_id": "J04",
+      "split": "acceptance_candidate",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "Nira Energy",
+        "url": "https://job-boards.greenhouse.io/niraenergy/jobs/5166004008",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求具备数据分析经验\n要求具备产品设计经验",
+        "lines": [
+          "数据分析（了解）",
+          "产品设计（了解）"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "needs_confirmation",
+            "acceptable_evidence_lines": [
+              1
+            ]
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "needs_confirmation",
+            "acceptable_evidence_lines": [
+              2
+            ]
+          }
+        ],
+        "rationale": "仅有技能提及，无法直接视为实践。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    },
+    {
+      "record_id": "J04-critical_gap",
+      "family_id": "J04",
+      "split": "acceptance_candidate",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "Nira Energy",
+        "url": "https://job-boards.greenhouse.io/niraenergy/jobs/5166004008",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求具备数据分析经验\n要求具备产品设计经验",
+        "lines": [
+          "完成数据分析并复核业务指标。"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "supported",
+            "acceptable_evidence_lines": [
+              1
+            ]
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "missing",
+            "acceptable_evidence_lines": []
+          }
+        ],
+        "rationale": "第一项有原文，第二项缺少经历。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    },
+    {
+      "record_id": "J04-negation_scope",
+      "family_id": "J04",
+      "split": "acceptance_candidate",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "Nira Energy",
+        "url": "https://job-boards.greenhouse.io/niraenergy/jobs/5166004008",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求具备数据分析经验\n要求具备产品设计经验",
+        "lines": [
+          "未参与 数据分析，没有相关实践。",
+          "仅协助同事了解 产品设计，个人职责说不清。"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "missing",
+            "acceptable_evidence_lines": []
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "needs_confirmation",
+            "acceptable_evidence_lines": [
+              2
+            ]
+          }
+        ],
+        "rationale": "第一项明确否定，第二项应追问具体职责。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    },
+    {
+      "record_id": "J05-synonym",
+      "family_id": "J05",
+      "split": "acceptance_candidate",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "Agoda",
+        "url": "https://job-boards.greenhouse.io/agoda/jobs/8358225",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求具备 Python 实践经验\n要求能够用英语沟通项目",
+        "lines": [
+          "编写 .py 自动化脚本并完成数据处理。",
+          "用英文向海外团队讲解方案并完成答疑。"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "supported",
+            "acceptable_evidence_lines": [
+              1
+            ]
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "supported",
+            "acceptable_evidence_lines": [
+              2
+            ]
+          }
+        ],
+        "rationale": "具体职责支持同义要求；请核查描述是否足够明确，含糊的工具名应改为需要确认。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    },
+    {
+      "record_id": "J05-mention",
+      "family_id": "J05",
+      "split": "acceptance_candidate",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "Agoda",
+        "url": "https://job-boards.greenhouse.io/agoda/jobs/8358225",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求具备 Python 实践经验\n要求能够用英语沟通项目",
+        "lines": [
+          "Python（了解）",
+          "英语（了解）"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "needs_confirmation",
+            "acceptable_evidence_lines": [
+              1
+            ]
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "needs_confirmation",
+            "acceptable_evidence_lines": [
+              2
+            ]
+          }
+        ],
+        "rationale": "仅有技能提及，无法直接视为实践。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    },
+    {
+      "record_id": "J05-critical_gap",
+      "family_id": "J05",
+      "split": "acceptance_candidate",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "Agoda",
+        "url": "https://job-boards.greenhouse.io/agoda/jobs/8358225",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求具备 Python 实践经验\n要求能够用英语沟通项目",
+        "lines": [
+          "使用 Python 完成数据处理。"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "supported",
+            "acceptable_evidence_lines": [
+              1
+            ]
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "missing",
+            "acceptable_evidence_lines": []
+          }
+        ],
+        "rationale": "第一项有原文，第二项缺少经历。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    },
+    {
+      "record_id": "J05-negation_scope",
+      "family_id": "J05",
+      "split": "acceptance_candidate",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "Agoda",
+        "url": "https://job-boards.greenhouse.io/agoda/jobs/8358225",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求具备 Python 实践经验\n要求能够用英语沟通项目",
+        "lines": [
+          "未参与 Python，没有相关实践。",
+          "仅协助同事了解 英语，个人职责说不清。"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "missing",
+            "acceptable_evidence_lines": []
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "needs_confirmation",
+            "acceptable_evidence_lines": [
+              2
+            ]
+          }
+        ],
+        "rationale": "第一项明确否定，第二项应追问具体职责。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    },
+    {
+      "record_id": "J06-synonym",
+      "family_id": "J06",
+      "split": "acceptance_candidate",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "GitLab",
+        "url": "https://job-boards.greenhouse.io/gitlab/jobs/8963786002",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求掌握 SQL\n要求具备 A/B 测试经验",
+        "lines": [
+          "编写结构化查询语言语句并完成业务记录汇总。",
+          "设置分流方案，比较处理组与对照组并完成结果复核。"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "supported",
+            "acceptable_evidence_lines": [
+              1
+            ]
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "supported",
+            "acceptable_evidence_lines": [
+              2
+            ]
+          }
+        ],
+        "rationale": "具体职责支持同义要求；请核查描述是否足够明确，含糊的工具名应改为需要确认。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    },
+    {
+      "record_id": "J06-mention",
+      "family_id": "J06",
+      "split": "acceptance_candidate",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "GitLab",
+        "url": "https://job-boards.greenhouse.io/gitlab/jobs/8963786002",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求掌握 SQL\n要求具备 A/B 测试经验",
+        "lines": [
+          "SQL（了解）",
+          "A/B 测试（了解）"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "needs_confirmation",
+            "acceptable_evidence_lines": [
+              1
+            ]
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "needs_confirmation",
+            "acceptable_evidence_lines": [
+              2
+            ]
+          }
+        ],
+        "rationale": "仅有技能提及，无法直接视为实践。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    },
+    {
+      "record_id": "J06-critical_gap",
+      "family_id": "J06",
+      "split": "acceptance_candidate",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "GitLab",
+        "url": "https://job-boards.greenhouse.io/gitlab/jobs/8963786002",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求掌握 SQL\n要求具备 A/B 测试经验",
+        "lines": [
+          "使用 SQL 分析业务记录。"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "supported",
+            "acceptable_evidence_lines": [
+              1
+            ]
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "missing",
+            "acceptable_evidence_lines": []
+          }
+        ],
+        "rationale": "第一项有原文，第二项缺少经历。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    },
+    {
+      "record_id": "J06-negation_scope",
+      "family_id": "J06",
+      "split": "acceptance_candidate",
+      "source": {
+        "type": "public_jd_paraphrase_synthetic_profile",
+        "publisher": "GitLab",
+        "url": "https://job-boards.greenhouse.io/gitlab/jobs/8963786002",
+        "scope": "仅选取并改述两项能力供测试，不覆盖该岗位全部要求，也不是招聘方标注。"
+      },
+      "input": {
+        "jd": "要求掌握 SQL\n要求具备 A/B 测试经验",
+        "lines": [
+          "未参与 SQL，没有相关实践。",
+          "仅协助同事了解 A/B 测试，个人职责说不清。"
+        ],
+        "levels": {}
+      },
+      "reference": {
+        "requirements": [
+          {
+            "requirement_id": "req_01",
+            "status": "missing",
+            "acceptable_evidence_lines": []
+          },
+          {
+            "requirement_id": "req_02",
+            "status": "needs_confirmation",
+            "acceptable_evidence_lines": [
+              2
+            ]
+          }
+        ],
+        "rationale": "第一项明确否定，第二项应追问具体职责。"
+      },
+      "annotation_status": "pending_owner_review",
+      "reviewer": null
+    }
+  ]
+}

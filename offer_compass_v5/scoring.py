@@ -16,7 +16,7 @@ from .store import now, rows
 from . import model_provider
 
 
-PROMPT_VERSION = "job-score-v1"
+PROMPT_VERSION = "job-score-v2-fact-guard"
 
 
 def _profile(body):
@@ -71,12 +71,6 @@ def _screen_one(job, profile, preferences):
     city_match = _term_match(job["city"], preferences.cities)
     industry_match = _term_match(job["industry"], preferences.industries)
     preference_score = (20 if role_match else 0) + (10 if city_match else 0) + (10 if industry_match else 0)
-    if not preferences.roles:
-        preference_score += 20
-    if not preferences.cities:
-        preference_score += 10
-    if not preferences.industries:
-        preference_score += 10
     jd_quality = 10 if len(job["jd"].strip()) >= 180 else 5 if len(job["jd"].strip()) >= 60 else 0
     score = max(0, min(100, round(evidence_ratio * 50 + preference_score + jd_quality)))
     hard_mismatch = ((preferences.roles and not role_match)
@@ -84,6 +78,10 @@ def _screen_one(job, profile, preferences):
                      or (preferences.industries and not industry_match))
     if hard_mismatch:
         disposition = "excluded"
+    elif any(item["weight"] == "required" and item["status"] not in {"experience", "confirmed"}
+             for item in requirements):
+        disposition = "review" if any(item["status"] in {"experience", "confirmed", "mention"}
+                                      for item in requirements) else "low_evidence"
     elif score >= 65:
         disposition = "shortlist"
     elif score >= 45:
@@ -178,7 +176,7 @@ def model_score(payload, model, max_output_tokens=800):
     return json.loads(_response_text(result)), result.get("usage") or {}
 
 
-def _validated_model_result(result, allowed_lines):
+def _validated_model_result(result, allowed_lines, source_lines=None):
     if not isinstance(result, dict):
         raise RuntimeError("invalid_model_score")
     score = result.get("score")
@@ -188,11 +186,22 @@ def _validated_model_result(result, allowed_lines):
     valid_lines = [line for line in result.get("evidence_lines", [])
                    if type(line) is int and line in allowed_lines][:8]
     strengths = string_list(result.get("strengths"), 5, 300) if valid_lines else []
+    from .evidence_matching import claim_errors
+    if source_lines is not None:
+        support = "\n".join(source_lines[line - 1] for line in valid_lines)
+        filtered_strengths = [claim for claim in strengths if not claim_errors(claim, support)]
+        if len(filtered_strengths) != len(strengths):
+            recommendation = "conditional"
+        strengths = filtered_strengths
+        if claim_errors(str(result.get("summary", "")), support):
+            recommendation = "conditional"
+    else:
+        strengths = []
     if recommendation == "apply" and not valid_lines:
         recommendation = "conditional"
     return {
         "score": score, "recommendation": recommendation,
-        "summary": clean_text(result.get("summary"), 1000, True),
+        "summary": "已记录模型评分；请逐项核对经历证据。" if valid_lines else "缺少有效引用，需补充或确认。",
         "strengths": strengths,
         "gaps": string_list(result.get("gaps"), 5, 300),
         "evidence_lines": valid_lines,
@@ -208,7 +217,8 @@ def deep_score(db_path, body, scorer=None):
     max_total_tokens = _bounded_int(body.get("max_total_tokens"), 12000, 1500, 50000)
     provider_config = model_provider.settings()
     model = clean_text(body.get("model") or provider_config["model"], 120, True)
-    model_identity = provider_config["provider"] + ":" + model
+    endpoint = hashlib.sha256(provider_config["base_url"].encode()).hexdigest()[:16]
+    model_identity = provider_config["provider"] + ":" + model + ":" + endpoint
     local = local_screen(db_path, {"lines": lines, "levels": levels, "preferences": preferences.as_dict()})
     candidates = rows(db_path, """SELECT j.*, s.local_score, s.disposition, s.matched_json,
         s.gaps_json, s.reasons_json FROM jobs j JOIN job_local_scores s ON s.job_id=j.job_id
@@ -250,7 +260,7 @@ def deep_score(db_path, body, scorer=None):
             budget_skipped = len(candidates) - len(output)
             break
         result, usage = scorer(payload, model, reserved_output)
-        result = _validated_model_result(result, set(evidence_lines))
+        result = _validated_model_result(result, set(evidence_lines), lines)
         input_tokens = int(usage.get("input_tokens") or estimated_input)
         output_tokens = int(usage.get("output_tokens") or 0)
         total_tokens = int(usage.get("total_tokens") or input_tokens + output_tokens)

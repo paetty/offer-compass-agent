@@ -13,8 +13,10 @@ jobs:
         with:
           python-version: '3.11'
       - name: Unit and compatibility tests
-        run: python -m unittest -v test_agent_runtime.py test_v5_platform.py
+        run: python -m unittest -v test_agent_runtime.py test_v5_platform.py test_evidence_matching.py test_matching_http.py
       - name: V4.5 regression evaluation
         run: python evaluate_agent.py
       - name: V5.8 sources, providers, ranking and safety evaluation
         run: python evaluate_v5.py
+      - name: V5.9 dataset protocol (no model calls)
+        run: python evaluate_matching.py --protocol-check

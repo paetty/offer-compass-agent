@@ -208,7 +208,7 @@ class V5PlatformTests(unittest.TestCase):
     def test_migration_is_repeatable(self):
         store.initialize(self.db)
         with closing(sqlite3.connect(str(self.db))) as db:
-            self.assertEqual(db.execute("SELECT COUNT(*) FROM schema_migrations").fetchone()[0], 2)
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM schema_migrations").fetchone()[0], 3)
 
     def test_extension_has_no_site_or_cookie_permission_and_no_submit_action(self):
         root = Path(__file__).resolve().parent

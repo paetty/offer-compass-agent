@@ -1,6 +1,7 @@
 """Validated OpenAI-compatible model provider configuration for local sessions."""
 
 import json
+import hashlib
 import os
 from copy import deepcopy
 from urllib.parse import urlparse
@@ -53,8 +54,10 @@ def settings(require_configured=False):
 
 def public_settings():
     config = settings()
-    return {key: config[key] for key in
-            ("provider", "model", "base_host", "configured", "base_url_valid", "key_env")}
+    result = {key: config[key] for key in
+              ("provider", "model", "base_host", "configured", "base_url_valid", "key_env")}
+    result["endpoint_fingerprint"] = hashlib.sha256(config["base_url"].encode()).hexdigest()
+    return result
 
 
 def provider_payload(config, payload):

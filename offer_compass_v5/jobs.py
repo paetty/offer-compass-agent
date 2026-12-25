@@ -232,6 +232,7 @@ def discover(db_path, body, fetcher=None):
 
 
 def list_jobs(db_path, limit=50):
+    from .scoring import PROMPT_VERSION
     limit = max(1, min(int(limit), 200))
     items = rows(db_path, """SELECT j.job_id, j.company, j.role, j.industry, j.city, j.jd,
         j.official_url, j.status, j.first_seen_at, j.last_seen_at,
@@ -242,8 +243,8 @@ def list_jobs(db_path, limit=50):
         LEFT JOIN job_local_scores ls ON ls.rowid=(SELECT rowid FROM job_local_scores x
             WHERE x.job_id=j.job_id ORDER BY x.updated_at DESC LIMIT 1)
         LEFT JOIN job_deep_scores ds ON ds.rowid=(SELECT rowid FROM job_deep_scores y
-            WHERE y.job_id=j.job_id AND y.profile_hash=ls.profile_hash ORDER BY y.created_at DESC LIMIT 1)
-        ORDER BY COALESCE(ds.deep_score, ls.local_score, -1) DESC, j.last_seen_at DESC LIMIT ?""", (limit,))
+            WHERE y.job_id=j.job_id AND y.profile_hash=ls.profile_hash AND y.prompt_version=? ORDER BY y.created_at DESC LIMIT 1)
+        ORDER BY COALESCE(ds.deep_score, ls.local_score, -1) DESC, j.last_seen_at DESC LIMIT ?""", (PROMPT_VERSION, limit))
     for item in items:
         for source, target in (("reasons_json", "screen_reasons"), ("gaps_json", "screen_gaps")):
             try:
